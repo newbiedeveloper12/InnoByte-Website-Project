@@ -11,16 +11,16 @@
 
 		.logo {
 			display: block;
-			height: 100px;
-			width: 200px;
+			height: 70px;
+			width: auto;
 			margin-left: 5%;
 		}
 
 		.moreservicesnavigationbar {
 			display: flex;
 			align-items: center;
-			justify-content: flex-end;
-			height: 56px;
+			justify-content: space-between;
+			height: 70px;
 			margin: 0;
 			background-color: #E6F2FF;
 			font-weight: bolder;
@@ -61,7 +61,7 @@
 		.firstbackground::before {
 			content: "";
 			position: absolute;
-			top: 56px;
+			top: 70px;
 			left: 0;
 			right: 0;
 			bottom: 0;
@@ -75,7 +75,7 @@
 		.firstbackground::after {
 			content: "";
 			position: absolute;
-			top: 56px;
+			top: 70px;
 			left: 0;
 			right: 0;
 			bottom: 0;
@@ -219,19 +219,18 @@
 	</style>
 </head>
 <body>	
-	<img src="website_logo.png" class="logo">
-
 	<div class="firstbackground">
 
-		<nav class="moreservicesnavigationbar">
-			<ul class="moreservicesnavtexts">
-				<li><a href="../homepage/home_page.html" target="_blank">HOME</a></li>
-				<li><a href="../moreservices/moreservices.html" class="active">SERVICES</a></li>
-				<li><a href="../products/products.html" target="_blank">PRODUCTS</a></li>
-				<li><a href="../aboutus/about-us_page.html" target="_blank">ABOUT US</a></li>
-				<li><a href="../contact/contact-us_page.html" target="_blank">CONTACT US</a></li>
-			</ul>
-		</nav>
+	<nav class="moreservicesnavigationbar">
+		<img src="website_logo.png" class="logo">
+		<ul class="moreservicesnavtexts">
+			<li><a href="../homepage/home_page.html" target="_blank">HOME</a></li>
+			<li><a href="../moreservices/moreservices.html" class="active">SERVICES</a></li>
+			<li><a href="../products/products.html" target="_blank">PRODUCTS</a></li>
+			<li><a href="../aboutus/about-us_page.html" target="_blank">ABOUT US</a></li>
+			<li><a href="../contact/contact-us_page.html" target="_blank">CONTACT US</a></li>
+		</ul>
+	</nav>
 
 		<div id="firstbackgroundtexts">
 			<h1 style="font-size: 100px; font-family: Perpetua; line-height: 70%;">Rental Services</h1>

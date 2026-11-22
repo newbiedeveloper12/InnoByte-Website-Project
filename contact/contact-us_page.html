@@ -5,31 +5,24 @@
     <link rel="icon" href="website_logo.svg">
     <style>
 
-        /*
-
-
-        DEBUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUG ICONSSSSSSS
-
-
-        */
-
         body {
             margin: 0;
             padding: 0;
+            background-color: #FAF9F7;
         }
 
         .logo {
             display: block;
-            height: 100px;
-            width: 200px;
+            height: 70px;
+            width: auto;
             margin-left: 5%;
         }
 
         .contactusnavigation {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
-            height: 56px;
+            justify-content: space-between;
+            height: 70px;
             margin: 0;
             background-color: #E6F2FF;
             font-weight: bolder;
@@ -54,111 +47,140 @@
             transition: background-color 0.3s ease;
         }
 
-        .contactusnavigationtexts a:hover, .contactusnavigationtexts a.active {
+        .contactusnavigationtexts a:hover, .contactusnavigationtexts a.active, .contactusnavigationtexts a:active {
             background-color: #FFFFFF;
             color: black;
             border-radius: 5px;
         }
 
-        .backgroundoftheinputs {
-            font-family: Georgia, "Times New Roman", serif;
-            padding: 70px 8% 90px 8%;
+        .bannerpicture {
+        background-image: url(team_pic.png);
+        background-size: cover;
+        background-position: top;
+        height: 600px;
+        
+        }
+
+        .bannertint {
+        background-color: rgba(200, 220, 250, 0.6);
+        height: 100%;
+        padding-top: 80px;
+        box-sizing: border-box;
+        text-align: center;
+        font-family: Georgia, "Times New Roman", serif;
+
         }
 
         .contacttexttitle {
-            font-size: 64px;
-            margin: 0 0 60px 0;
-            text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3);
+            font-size: 48px;
+            margin: 0;
+        }
+
+        .contactsubtitle {
+            font-size: 24px;
+            margin: 10px 0 0 0;
+        }
+
+        .backgroundoftheinputs {
+            font-family: Georgia, "Times New Roman", serif;
+            padding: 0 8% 60px 8%;
         }
 
         .contact_wrapper {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 80px;
+            gap: 40px;
+            width: 70%;
+            margin: -60px auto 0 auto;
+            padding: 25px;
+            background-color: #FFFFFF;
+            border: 1px solid #CCCCCC;
         }
 
         .contactusinfos {
-            width: 700px;
-            max-width: 100%;
-            background-color: #FFFFFF;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.18);
+            flex: 1;
         }
 
         .contactusinfos h3 {
-            font-size: 32px;
-            margin: 70px 45px 70px 45px;
+            font-size: 24px;
+            margin: 0 0 20px 0;
         }
 
         .contactusforuserinputs {
             display: flex;
-            flex-direction: column;
-            gap: 40px;
-            margin: 0 45px 55px 45px;
+            gap: 10px;
+            margin-bottom: 15px;
         }
 
         .contactusforuserinputs input {
+            flex: 1;
             min-width: 0;
-            border: none;
-            border: 2px solid black;
-            outline: none;
-            padding: 10px 4px;
+            padding: 8px;
+            border: 1px solid gray;
+            background-color: #D0E2F8;
             font-family: inherit;
-            font-size: 20px;
-        }
-
-        .usermessage {
-            margin: 60px 45px 50px 45px;
-            border: 2px solid black;
         }
 
         .usermessage textarea {
             width: 100%;
-            height: 160px;
-            border: none;
-            outline: none;
-            resize: none;
-            font-family: inherit;
-            font-size: 20px;
+            height: 150px;
+            padding: 8px;
+            border: 1px solid gray;
+            background-color: #D0E2F8;
             box-sizing: border-box;
+            font-family: inherit;
         }
 
         .sendbuttoncontactus {
             display: block;
-            width: 100%;
-            padding: 28px 0;
-            border: none;
-            background-color: #E3F0FF;
+            width: 50%;
+            margin: 20px auto 10px auto;
+            padding: 8px 0;
+            border: 1px solid #7AA7E0;
+            border-radius: 10px;
+            background-color: #B3D1F8;
             font-family: inherit;
-            font-size: 26px;
+            font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
         }
 
         .sendbuttoncontactus:hover {
-            background-color: #cfe5ff;
+            background-color: #CFE5FF;
+        }
+
+        .cancelbuttoncontactus {
+            display: block;
+            width: 40%;
+            margin: 0 auto;
+            padding: 5px 0;
+            border: 1px solid gray;
+            border-radius: 10px;
+            background-color: #FFFFFF;
+            font-family: inherit;
+            cursor: pointer;
         }
 
         .iconsandtextsincontactuspage {
             flex: 1;
-            min-width: 400px;
+        }
+
+        .iconsandtextsincontactuspage h3 {
+            font-size: 24px;
+            margin: 0 0 20px 0;
+            text-align: center;
         }
 
         .informationitem {
             display: flex;
             align-items: center;
-            gap: 30px;
-            margin-bottom: 30px;
+            gap: 15px;
+            margin-bottom: 15px;
         }
 
         .infromationicons {
-            width: 130px;
-            height: 130px;
-            background-color: #FFFFFF;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            width: 50px;
+            height: 50px;
+            border: 1px solid #DDDDDD;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -166,29 +188,18 @@
         }
 
         .infromationicons img {
-            width: 90px;
-            height: 90px;
-            object-fit: contain;
-        }
-
-        .informationtexts h4 {
-            font-size: 30px;
-            margin: 0 0 20px 0;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
+            width: 30px;
+            height: 30px;
         }
 
         .informationtexts p {
-            font-size: 22px;
+            font-size: 14px;
             margin: 0;
-            line-height: 1.4;
         }
 
-        .informationtexts a {
-            display: block;
-            color: black;
-            text-decoration: none;
-            font-size: 22px;
-            line-height: 1.5;
+        .socialicons img {
+            width: 40px;
+            height: 40px;
         }
 
         footer {
@@ -197,110 +208,107 @@
             font-size: 20px;
             background-color: #E6F2FF;
             padding: 10px;
-        }        
+        }
 
     </style>
 </head>
 <body>
 
- <img src="website_logo.png" class="logo">
+    <nav class="contactusnavigation">
+        <img src="website_logo.png" class="logo">
+        <ul class="contactusnavigationtexts">
+            <li><a href="../homepage/home_page.html" target="_blank">HOME</a></li>
+            <li><a href="../moreservices/moreservices.html" target="_blank">SERVICES</a></li>
+            <li><a href="../products/products.html" target="_blank">PRODUCTS</a></li>
+            <li><a href="../aboutus/about-us_page.html" target="_blank">ABOUT US</a></li>
+            <li><a href="contact-us_page.html" class="active">CONTACT US</a></li>
+        </ul>
+    </nav>
 
- <nav class="contactusnavigation">
-    <ul class="contactusnavigationtexts">
-        <li><a href="../homepage/home_page.html" target="_blank">HOME</a></li>
-        <li><a href="../moreservices/moreservices.html" target="_blank">SERVICES</a></li>
-        <li><a href="../products/products.html" target="_blank">PRODUCTS</a></li>
-        <li><a href="../aboutus/about-us_page.html" target="_blank">ABOUT US</a></li>
-        <li><a href="contact-us_page.html" class="active">CONTACT US</a></li>
-    </ul>
-</nav>
-
-<section class="backgroundoftheinputs">
-    <h1 class="contacttexttitle">Contact</h1>
-
-    <div class="contact_wrapper">
-
-        <div class="contactusinfos">
-
-            <h3>Send us message</h3>
-
-            <div class="contactusforuserinputs">
-
-                <input type="text" placeholder="First Name">
-                <input type="text" placeholder="Last Name">
-                <input type="text" placeholder="Address">
-                <input type="text" placeholder="Contact Number">
-                <input type="text" placeholder="Email">
-
-            </div>
-
-            <div class="usermessage">
-                <textarea placeholder="Your Message"></textarea>
-
-            </div>
-
-            <button class="sendbuttoncontactus">Submit
-            </button>
+    <div class="bannerpicture">
+        <div class="bannertint">
+            <h1 class="contacttexttitle">CONTACT US</h1>
+            <p class="contactsubtitle">START A CONVERSATION TO ESTABLISH<br>GOOD RELATIONSHIP</p>
         </div>
+    </div>
 
-        <div class="iconsandtextsincontactuspage">
+    <section class="backgroundoftheinputs">
 
-            <div class="informationitem">
-                <div class="infromationicons">
-                    <img src="location.jpg" alt="Location">
+        <div class="contact_wrapper">
+
+            <div class="contactusinfos">
+
+                <h3>SEND US A MESSAGE</h3>
+
+                <div class="contactusforuserinputs">
+                    <input type="text" placeholder="Name">
+                    <input type="text" placeholder="ID Number">
                 </div>
-                <div class="informationtexts">
 
-                    <h4>Address</h4>
-
-                    <p>Guang-guang, Dahican, City of Mati, Davao Oriental, 8200</p>
+                <div class="contactusforuserinputs">
+                    <input type="text" placeholder="Phone Number">
+                    <input type="text" placeholder="Email">
                 </div>
 
-            </div>  
+                <div class="contactusforuserinputs">
+                    <input type="text" placeholder="Subject">
+                </div>
 
-            <div class="informationitem">
-                <div class="infromationicons">
+                <div class="usermessage">
+                    <textarea placeholder="Your Message"></textarea>
+                </div>
 
-                    <img src="number.jpg" alt="Phone"></div>
-                    <div class="informationtexts">
+                <button class="sendbuttoncontactus">SUBMIT</button>
+                <button class="cancelbuttoncontactus">CANCEL</button>
 
-                        <h4>Phone</h4>
-                        <p>+63 945 869 5481</p>
+            </div>
+
+            <div class="iconsandtextsincontactuspage">
+
+                <h3>GET IN TOUCH</h3>
+
+                <p>Got questions, feedback, or need a hand? Choose your preferred way to connect with us below.</p>
+
+                <div class="informationitem">
+                    <div class="infromationicons">
+                        <img src="location.jpg" alt="Location">
                     </div>
-
+                    <div class="informationtexts">
+                        <p>Guang-guang, Dahican, City of Mati,<br>Davao Oriental, 8200</p>
+                    </div>
                 </div>
 
                 <div class="informationitem">
-
                     <div class="infromationicons">
+                        <img src="number.jpg" alt="Phone">
+                    </div>
+                    <div class="informationtexts">
+                        <p>+63 945 869 5481</p>
+                    </div>
+                </div>
 
+                <div class="informationitem">
+                    <div class="infromationicons">
                         <img src="email.jpg" alt="Email">
                     </div>
                     <div class="informationtexts">
-
-                        <h4>Email Us</h4>
-
                         <p>innobyte.dorsu@gmail.com</p>
                     </div>
-
                 </div>
 
-                <div class="informationitem">
-                    <div class="infromationicons">
-                        <img src="socmed.jpg" alt="Social media">
-                    </div>
-                    <div class="informationtexts">
-                        <h4>Follow us on IG, FB, YT, TT</h4>
-                        <a href="https://www.facebook.com/profile.php?id=61596202627506" target="_blank">Facebook: InnoByte</a>
-                        <a href="https://www.instagram.com/innobytetech/" target="_blank">Instagram: innobytetech</a>
-                        <a href="http://www.youtube.com/@INNOBYTE-RVTM" target="_blank">YouTube: INNOBYTEFROMYT</a>
-                        <a href="https://www.tiktok.com/@innobytetech/" target="_blank">TikTok: INNOBYTE</a>
-                    </div>
+                <p>FOLLOW OUR SOCIALS</p>
 
+                <div class="socialicons">
+                    <a href="https://www.facebook.com/profile.php?id=61596202627506" target="_blank"><img src="fb.png" alt="Facebook"></a>
+                    <a href="http://www.youtube.com/@INNOBYTE-RVTM" target="_blank"><img src="yt.png" alt="YouTube"></a>
+                    <a href="https://www.instagram.com/innobytetech/" target="_blank"><img src="ig.png" alt="Instagram"></a>
+                    <a href="https://www.tiktok.com/@innobytetech/" target="_blank"><img src="tiktok.png" alt="TikTok"></a>
                 </div>
 
             </div>
+
         </div>
+
     </section>
 
     <footer>
