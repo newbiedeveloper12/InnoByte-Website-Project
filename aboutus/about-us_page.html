@@ -1,357 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>About Us</title>
-    <link rel="icon" href="website_logo.svg">
-    <style>
-
-        body {
-            margin: 0;
-            padding: 0;
-        }
-
-        .logo {
-            display: block;
-            height: 70px;
-            width: auto;
-            margin-left: 5%;
-        }
-
-        .aboutusnavigationbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 70px;
-            margin: 0;
-            background-color: #E6F2FF;
-            font-weight: bolder;
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-        }
-
-        .aboutusnavigationtexts {
-            list-style: none;
-            display: flex;
-            justify-content: flex-end;
-            gap: 50px;
-            margin: 0 10% 0 0;
-            padding: 0;
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-        }
-
-        .aboutusnavigationtexts a {
-            text-decoration: none;
-            color: black;
-            font-size: 20px;
-            padding: 8px 12px;
-            transition: background-color 0.3s ease;
-        }
-
-        .aboutusnavigationtexts a:hover, .aboutusnavigationtexts a.active, .aboutusnavigationtexts a:active {
-            background-color: white;
-            color: black;
-            border-radius: 5px;
-        }
-
-        .aboutusbgimage {
-            position: relative;
-            z-index: 0;
-            overflow: hidden;
-            height: 600px;
-        }
-
-        .aboutusbgimage::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('blurredpic.png') center top;
-            background-size: cover;
-            background-repeat: no-repeat;
-            z-index: -2;
-        }
-
-        .aboutusbgimage::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 1) 100%);
-            z-index: -1;
-        }
-
-        .aboutuslibrary {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 52%;
-            height: 490px;
-            object-fit: cover;
-            border-radius: 330px 0 0 330px;
-        }
-
-        .aboutustitle {
-            position: absolute;
-            top: 110px;
-            left: 5%;
-            margin: 0;
-            width: 55%;
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-            font-size: 76px;
-            line-height: 1.05;
-            color: #1a1a1a;
-        }
-
-        .aboutusparagraph {
-            position: absolute;
-            left: 0;
-            bottom: 50px;
-            box-sizing: border-box;
-            width: 48%;
-            padding: 34px 50px 34px 5%;
-            background-color: white;
-            border-radius: 0 90px 90px 0;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-            font-size: 19px;
-            line-height: 1.5;
-            text-align: justify;
-        }
-
-        .missionvisionrow {
-            display: flex;
-            gap: 50px;
-            width: 90%;
-            margin: 20px auto 60px auto;
-        }
-
-        .missionvisioncolumn {
-            flex: 1;
-        }
-
-        .missionvisiontitle {
-            margin: 0 0 18px 0;
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-            font-size: 48px;
-            color: #1a1a1a;
-        }
-
-        .missionvisioncolumn.rightside .missionvisiontitle {
-            text-align: right;
-        }
-
-        .missionvisionbox {
-            box-sizing: border-box;
-            min-height: 190px;
-            padding: 34px 40px;
-            display: flex;
-            align-items: center;
-            background-color: #E6F2FF;
-            border: 1px solid #B8C4E6;
-            border-radius: 45px;
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-            font-size: 24px;
-            line-height: 1.5;
-        }
-
-        .aboutusinformations {
-            width: 80%;
-            margin: 40px auto;
-            line-height: 1.6;
-            color: #333;
-        }
-
-        .headersortitles {
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 20px;
-            color: black;
-        }
-
-        .ourteam {
-            position: relative;
-            z-index: 0;
-            padding: 50px 0 60px 0;
-            background: url('team_pic.png') no-repeat center;
-            background-size: 100% 100%;
-        }
-
-        .ourteam::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(150, 170, 235, 0.55);
-            z-index: -1;
-        }
-
-        .ourteam .headersortitles {
-            margin: 0 0 30px 0;
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-            font-size: 44px;
-            font-weight: normal;
-        }
-
-        .teammembers {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-        }
-
-        .theinnobyte {
-            display: flex;
-            flex-direction: column;
-            width: 300px;
-            text-align: center;
-            font-family: Perpetua, "Book Antiqua", Georgia, serif;
-        }
-
-        .theinnobyte img {
-            position: relative;
-            z-index: 1;
-            display: block;
-            box-sizing: border-box;
-            width: 175px;
-            height: 225px;
-            margin: 0 auto;
-            object-fit: cover;
-            border: 8px solid white;
-            border-radius: 50%;
-            background-color: white;
-        }
-
-        .membertexts {
-            flex: 1;
-            margin-top: -70px;
-            padding: 90px 20px 26px 20px;
-            background-color: white;
-            border-radius: 40px;
-        }
-
-        .membertexts h3 {
-            margin: 0 0 4px 0;
-            font-size: 23px;
-        }
-
-        .assginedtasks {
-            margin-bottom: 14px;
-            font-size: 17px;
-            font-weight: bold;
-        }
-
-        .membertexts p {
-            margin: 0 0 10px 0;
-            font-size: 20px;
-            line-height: 1.4;
-            text-align: center;
-        }
-
-        footer {
-            text-align: center;
-            font-family: Perpetua;
-            font-size: 20px;
-            background-color: #E6F2FF;
-            padding: 10px;
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentMate - About Us</title>
+  <link rel="icon" href="../website_logo.png">
+  <link rel="stylesheet" href="../app.css">
+  <link rel="stylesheet" href="../about.css">
 </head>
 <body>
-
- <nav class="aboutusnavigationbar">
-    <img src="website_logo.png" class="logo">
-    <ul class="aboutusnavigationtexts">
-        <li><a href="../homepage/home_page.html" target="_blank">HOME</a></li>
-        <li><a href="../moreservices/moreservices.html" target="_blank">SERVICES</a></li>
-        <li><a href="../products/products.html" target="_blank">PRODUCTS</a></li>
-        <li><a href="" class="active">ABOUT US</a></li>
-        <li><a href="../contact/contact-us_page.html" target="_blank">CONTACT US</a></li>
+  <header>
+    <nav class="site-header" aria-label="Main navigation">
+      <a href="../landingpage/landing_page.html" aria-label="RentMate landing page">
+        <img src="../website_logo.png" class="logo" alt="RentMate">
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+        <li><a href="../homepage/home_page.html" target="_blank" rel="noopener">HOME</a></li>
+        <li><a href="../moreservices/moreservices.html" target="_blank" rel="noopener">SERVICES</a></li>
+        <li><a href="../products/products.html" target="_blank" rel="noopener">PRODUCTS</a></li>
+        <li><a class="active" href="../aboutus/about-us_page.html" target="_blank" rel="noopener">ABOUT US</a></li>
+        <li><a href="../contact/contact-us_page.html" target="_blank" rel="noopener">CONTACT US</a></li>
     </ul>
 </nav>
-
-<div class="aboutusbgimage">
-    <img src="librarypic.png" class="aboutuslibrary" alt="">
-    <h1 class="aboutustitle">Building the <span style="color: white;">Backbone of</span> Modern Renting</h1>
-    <p class="aboutusparagraph">InnoByte is a team of BSIT students from Davao Oriental State University (DOrSU). We built RentMate, a web-based peer-to-peer equipment rental system for the DOrSU community. RentMate helps students and instructors rent and lend personal items like laptops, chargers, calculators, instruments, etc.. . Our goal is to make borrowing easier, cheaper, and more organized, so no one has to buy something they only need for a few days.</p>
-</div>
-
-<div class="missionvisionrow">
-    <div class="missionvisioncolumn">
-        <h2 class="missionvisiontitle">MISSION</h2>
-        <div class="missionvisionbox">To give the DOrSU community a safe and convenient way to share and rent equipment.</div>
+</header>
+<main>
+    <section class="hero hero-about">
+      <div>
+        <h1>Building the Backbone of Modern Renting</h1>
+        <p>InnoByte is a team of BSIT students from Davao Oriental State University. We built RentMate to make borrowing easier, cheaper, and more organized for the DOrSU community.</p>
     </div>
-    <div class="missionvisioncolumn rightside">
-        <h2 class="missionvisiontitle">VISION</h2>
-        <div class="missionvisionbox">A university where students and instructors can easily get what they need, when they need it, from each other.</div>
-    </div>
+</section>
+<section class="section">
+  <div class="container history-grid">
+    <div>
+      <h2 class="section-title about-heading">Our Mission</h2>
+      <p>To give the DOrSU community a safe and convenient way to share and rent equipment.</p>
+      <h2 class="section-title about-heading about-vision">Our Vision</h2>
+      <p>A university where students and instructors can easily get what they need, when they need it, from each other.</p>
+  </div>
+  <div class="mission-image">
+      <img src="pic1.png" alt="Students sharing equipment on campus">
+  </div>
 </div>
-
-<div class="aboutusinformations" style="background-color: #E6F2FF; padding: 30px; border-radius: 8px; box-sizing: border-box;">
-    <h2 style="margin-top:0; font-size: 29px;">Our History</h2>
-    <p style="text-align: justify; font-size: 20px; margin-bottom: 0;">
-        InnoByte was formed in 2026 by four BSIT 2C students. We first planned a facility reservation system called RoomMate. After more discussion, we saw that many students and instructors struggle to find equipment for projects, performances, and classes. So we changed the idea to RentMate, a platform where members of the community can rent items from each other. From a class proposal, it grew into a working website that we continue to improve.
-    </p>
+</section>
+<section class="section section-soft history-section">
+  <div class="container">
+    <h2 class="section-title">Our History</h2>
+    <p class="history-copy">Our first idea was RoomMate, a room-reservation website. As we developed the concept, we wanted the site to offer products that people could browse and use, so we changed direction from reserving rooms to renting useful items and renamed it RentMate. We began planning the website in Adobe and arranging our first page layouts. Since then, we have built and tested the pages, worked through failed designs and bugs, debugged the problems, and redesigned parts that needed improvement. RentMate is still a work in progress as we continue learning and improving it. These photos show some of the people and work behind the project.</p>
+    <div class="history-gallery">
+      <figure class="history-photo">
+        <img src="pic1.png" alt="A team member working on a laptop">
+        <figcaption>Early page design and planning</figcaption>
+    </figure>
+    <figure class="history-photo">
+        <img src="pic2.png" alt="Team members working together on laptops">
+        <figcaption>Building layouts and debugging</figcaption>
+    </figure>
+    <figure class="history-photo">
+        <img src="team_pic.png" alt="The InnoByte team working together">
+        <figcaption>Continuing to redesign and improve RentMate</figcaption>
+    </figure>
 </div>
-
-<div class="ourteam">
-
-    <h1 class="headersortitles">MEET OUR TEAM</h1>
-
-    <div class="teammembers">
-
-        <div class="theinnobyte">
-            <img src="mark.jpg" alt="Mark Louie J. Nugal">
-            <div class="membertexts">
-                <h3>Mark Louie J. Nugal</h3>
-                <div class="assginedtasks">UI/UX Designer & Quality Tester</div>
-                <p>Skills: Wireframing, branding, testing, and content writing</p>
-                <p>Bio: Designs the look of RentMate and checks that every feature works as expected.</p>
-            </div>
-        </div>
-
-        <div class="theinnobyte">
-            <img src="adam.jpg" alt="Tyrone Adam Obiera">
-            <div class="membertexts">
-                <h3>Tyrone Adam Obiera</h3>
-                <div class="assginedtasks">COO & Front-End Developer</div>
-                <p>Skills: HTML, CSS, responsive web design, and user interface design</p>
-                <p>Bio: Builds the pages and layout that users see and interact with.</p>
-            </div>
-        </div>
-
-        <div class="theinnobyte">
-            <img src="roth.jpg" alt="Rother Lopez">
-            <div class="membertexts">
-                <h3>Rother Lopez</h3>
-                <div class="assginedtasks">Treasurer & Back-End Developer</div>
-                <p>Skills: Database design, server-side programming, and system logic</p>
-                <p>Bio: Handles how listings, rental requests, and user accounts work behind the scenes.</p>
-            </div>
-        </div>
-
-        <div class="theinnobyte">
-            <img src="jay.jpg" alt="Jay Vince Codera">
-            <div class="membertexts">
-                <h3>Jay Vince Codera</h3>
-                <div class="assginedtasks">CEO & Project Manager</div>
-                <p>Skills: Team coordination, documentation, planning, and problem-solving</p>
-                <p>Bio: Keeps the team on schedule and makes sure every part of the project fits together.</p>
-            </div>
-        </div>
-
-    </div>
-
 </div>
-
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="card-grid team-grid">
+      <article class="card team-card">
+        <img class="team-photo" src="mark.jpg" alt="Mark Louie J. Nugal">
+        <div class="card-body">
+          <h3>Mark Louie J. Nugal</h3>
+          <p><strong>UI/UX Designer &amp; Quality Tester</strong><br>Wireframing, branding, testing, and content writing.</p>
+      </div>
+  </article>
+  <article class="card team-card">
+    <img class="team-photo" src="adam.jpg" alt="Tyrone Adam Obiera">
+    <div class="card-body">
+      <h3>Tyrone Adam Obiera</h3>
+      <p><strong>COO &amp; Front-End Developer</strong><br>Responsive web design and user interface design.</p>
+  </div>
+</article>
+<article class="card team-card">
+    <img class="team-photo" src="roth.jpg" alt="Rother Lopez">
+    <div class="card-body">
+      <h3>Rother Lopez</h3>
+      <p><strong>Treasurer &amp; Back-End Developer</strong><br>Database design, server-side programming, and system logic.</p>
+  </div>
+</article>
+<article class="card team-card">
+    <img class="team-photo" src="jay.jpg" alt="Jay Vince Codera">
+    <div class="card-body">
+      <h3>Jay Vince Codera</h3>
+      <p><strong>CEO &amp; Project Manager</strong><br>Planning, team coordination, documentation, and problem-solving.</p>
+  </div>
+</article>
+</div>
+</div>
+</section>
+</main>
 <footer>
     <p>ALL RIGHT RESERVED 2026</p>
     <p>JaTyRoMa</p>
 </footer>
-
+<script src="../app.js"></script>
 </body>
 </html>

@@ -1,475 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title>Home</title>
-	<link rel="icon" href="website_logo.svg">
-	<style>
-
-		body {
-			margin: 0;
-			padding: 0;
-		}
-
-		.homepagebackground {
-			position: relative;
-			z-index: 0;
-			overflow: hidden;
-			min-height: 680px;
-		}
-
-		.homepagebackground::before {
-			content: "";
-			position: absolute;
-			top: 70px;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background: url('homepageimage.png') center top;
-			background-size: cover;
-			background-repeat: no-repeat;
-			z-index: -2;
-			margin-bottom: 10px;
-		}
-
-		.homepagebackground::after {
-			content: "";
-			position: absolute;
-			top: 70px;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background: linear-gradient(to right, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.6) 40%, 
-				rgba(255, 255, 255, 0) 75%);
-			z-index: -1;
-		}
-
-		.logo {
-			display: block;
-			height: 70px;
-			width: auto;
-			margin-left: 5%;
-		}
-
-		.homepagenavigation {
-			display: flex;
-			align-items: center;	
-			justify-content: space-between;
-			height: 70px;
-			margin: 0;
-			background-color: #E6F2FF;
-			font-weight: bolder;
-			font-family: Perpetua, "Book Antiqua", Georgia, serif;
-		}
-
-		.navigationtextshomepage {
-			list-style: none;
-			display: flex;
-			justify-content: flex-end;
-			gap: 50px;
-			margin: 0 10% 0 0;
-			padding: 0;
-			font-family: Perpetua, "Book Antiqua", Georgia, serif;
-		}
-
-		.navigationtextshomepage a {
-			text-decoration: none;
-			color: black;
-			font-size: 20px;
-			padding: 8px 12px;
-			transition: background-color 0.3s ease;
-		}
-
-		.navigationtextshomepage a:hover, .navigationtextshomepage a.active, .navigationtextshomepage a:active {
-			background-color: white;
-			color: black;
-			border-radius: 5px;
-		}
-
-		#homepagetexts {
-			width: 30%;
-			margin-top: 5%;
-			margin-left: 12%;
-		}
-
-		#homepagetexts button {
-			background-color: #E6F2FF;
-			border: none;
-			border-radius: 5px;
-			padding: 15px 20px 15px 20px;
-			box-shadow: 2px 4px rgba(0, 0, 0, 0.3);
-			font-family: Perpetua;
-			font-size: 17px;
-		}
-
-		#homepagetexts button a {
-			text-decoration: none;
-			color: black;
-		}
-
-		#homepagetexts button:hover {
-			background-color: white;
-		}
-
-		#ourservices {
-			position: relative;
-			z-index: 0;
-			overflow: hidden;
-			padding: 60px 0;
-		}
-
-		#ourservices::before {
-			content: "";
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background: url('servicebg.jpg') center;
-			background-size: cover;
-			background-repeat: no-repeat;
-			z-index: -2;
-		}
-
-		#ourservices::after {
-			content: "";
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background-color: rgba(255, 255, 255, 0.6);
-			backdrop-filter: blur(4px);
-			z-index: -1;
-		}
-
-		.servicetext {
-			font-family: Perpetua, "Book Antiqua", Georgia, serif;
-			text-align: center;
-			font-size: 34px;
-			margin: 0 0 40px 0;
-		}
-
-		.servicesfieldadjust {
-			display: grid;
-			grid-template-columns: repeat(3, 290px);
-			gap: 35px;
-			justify-content: center;
-		}
-
-		.serviceslist {
-			box-sizing: border-box;
-			padding: 28px 22px 22px 22px;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			background-color: white;
-			border: 1px solid #C8C8C8;
-			border-radius: 12px;
-			box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
-		}
-
-		.serviceslist img {
-			width: 90px;
-			height: 90px;
-			object-fit: contain;
-			margin-bottom: 22px;
-		}
-
-		.servicedescription {
-			box-sizing: border-box;
-			width: 100%;
-			min-height: 160px;
-			padding: 18px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			text-align: center;
-			background-color: #E6EBF8;
-			border: 1px solid #C8C8C8;
-			border-radius: 10px;
-			font-family: Arial, sans-serif;
-			font-size: 15px;
-			line-height: 1.5;
-		}
-
-		#theproducts {
-			padding: 20px 0 70px 0;
-		}
-
-		.productstext {
-			font-family: Perpetua, "Book Antiqua", Georgia, serif;
-			text-align: center;
-			font-size: 34px;
-			margin: 0px 0px 25px 0px;
-		}
-
-		.productlists {
-			display: grid;
-			grid-template-columns: repeat(5, 230px);
-			gap: 65px;
-			justify-content: center;
-			margin: 0 auto;
-		}
-
-		.ourproductslisting {
-			box-sizing: border-box;
-			width: 260px;
-			height: 350px;
-			padding: 24px 20px 20px 20px;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			text-align: center;
-			background-color: white;
-			border: 1px solid #C8C8C8;
-			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-			font-family: "Book Antiqua", Palatino, serif;
-		}
-
-		.ourproductslisting .icon {
-			display: block;
-			width: 100%;
-			height: 130px;
-			object-fit: cover;
-			border-radius: 4px;
-		}
-
-		.ourproductslisting h3 {
-			margin: 12px 0 8px 0;
-			font-size: 17px;
-			line-height: 22px;
-		}
-
-		.ourproductslisting p {
-			margin: 0;
-			font-size: 13px;
-			line-height: 1.4;
-			font-family: Arial, sans-serif;
-		}
-
-		.rentnowbutton {
-			margin-top: auto;
-			display: inline-block;
-			padding: 8px 28px;
-			background-color: #E6F2FF;
-			color: black;
-			text-decoration: none;
-			font-family: Perpetua, "Book Antiqua", Georgia, serif;
-			font-size: 16px;
-			font-weight: bolder;
-			border: 1px solid #C8C8C8;
-			border-radius: 5px;
-		}
-
-		.rentnowbutton:hover {
-			background-color: white;
-			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-		}
-
-		.viewallbuttonadjust {
-			text-align: center;
-			margin-top: 40px;
-		}
-
-		.viewallbutton {
-			display: inline-block;
-			padding: 12px 40px;
-			background-color: #E6F2FF;
-			color: black;
-			text-decoration: none;
-			font-family: Perpetua, "Book Antiqua", Georgia, serif;
-			font-size: 20px;
-			font-weight: bolder;
-			border: 1px solid #C8C8C8;
-			border-radius: 5px;
-			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-		}
-
-		.viewallbutton:hover {
-			background-color: white;
-		}
-
-		footer {
-			text-align: center;
-			font-family: Perpetua;
-			font-size: 20px;
-			background-color: #E6F2FF;
-			padding: 10px;
-		}
-
-		.readmoreinservices {
-			display: block;
-			margin: 40px auto 0 auto;
-			background-color: #E6F2FF;
-			border: none;
-			border-radius: 5px;
-			padding: 20px 35px 20px 35px;
-			box-shadow: 2px 4px rgba(0, 0, 0, 0.3);
-			font-family: Perpetua;
-			font-size: 20px;
-		}
-
-		.readmoreinservices a {
-			text-decoration: none;
-			color: black;
-		}
-
-		.readmoreinservices:hover {
-			background-color: white;
-		}
-
-	</style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>RentMate - Home</title>
+	<link rel="icon" href="../website_logo.png">
+	<link rel="stylesheet" href="../app.css">
+	<link rel="stylesheet" href="../homepage.css">
 </head>
 <body>
-	
-	<div class="homepagebackground">
-
-	<nav class="homepagenavigation">
-		<img src="website_logo.png" class="logo">
-		<ul class="navigationtextshomepage">
-			<li><a href="" class="active">HOME</a></li>
-			<li><a href="../moreservices/moreservices.html" target="_blank">SERVICES</a></li>
-			<li><a href="../products/products.html" target="_blank">PRODUCTS</a></li>
-			<li><a href="../aboutus/about-us_page.html" target="_blank">ABOUT US</a></li>
-			<li><a href="../contact/contact-us_page.html" target="_blank">CONTACT US</a></li>
-		</ul>
-	</nav>
-
-		<div id="homepagetexts">
-			<h1 style="font-size: 60px; font-family: Perpetua; line-height: 70%;">Rental Items in DorSu Campus</h1>
-			<p style="text-align: left; font-size: 20px">Why buy it when you can rent it? RentMate lets DOrSU students and instructors rent laptops, calculators, instruments, sports gear, and more straight from each other. List what you are not using, find what you need, and book it for as long as you need it. Save money, earn a little extra, and keep campus life easier for everyone.</p>
-
-			<button><a href="../aboutus/about-us_page.html" target="_blank">Read More</a></button>
-		</div>
-
-	</div>
-
-	<div id="ourservices">
-		<h2 class="servicetext">SERVICES</h2>
-
-		<div class="servicesfieldadjust">
-
-			<div class="serviceslist">
-				<img src="useracc.png" alt="">
-				<div class="servicedescription">Students and instructors can register an account to access the equipment rental system.</div>
+	<header>
+		<nav class="site-header" aria-label="Main navigation">
+			<a href="../landingpage/landing_page.html" aria-label="RentMate landing page"><img src="../website_logo.png" class="logo" alt="RentMate"></a>
+			<button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+			<ul class="nav-links">
+				<li><a class="active" href="../homepage/home_page.html" target="_blank" rel="noopener">HOME</a></li>
+				<li><a href="../moreservices/moreservices.html" target="_blank" rel="noopener">SERVICES</a></li>
+				<li><a href="../products/products.html" target="_blank" rel="noopener">PRODUCTS</a></li>
+				<li><a href="../aboutus/about-us_page.html" target="_blank" rel="noopener">ABOUT US</a></li>
+				<li><a href="../contact/contact-us_page.html" target="_blank" rel="noopener">CONTACT US</a></li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<section class="hero hero-home">
+			<div>
+				<h1>Rental Items in DOrSU Campus</h1>
+				<p>Why buy it when you can rent it? RentMate lets DOrSU students and instructors find laptops, calculators, instruments, sports gear, and more. Borrow what you need, lend what you do not use, and save money.</p>
+				<a class="button" href="../aboutus/about-us_page.html" target="_blank" rel="noopener">Read More</a>
 			</div>
-
-			<div class="serviceslist">
-				<img src="accver.png" alt="">
-				<div class="servicedescription">Administrators can verify that registered users are DOrSU students or instructors.</div>
+		</section>
+		<section class="section section-soft">
+			<div class="container">
+				<h2 class="section-title">Services</h2>
+				<div class="card-grid service-grid">
+					<article class="card service-card"><img class="service-icon" src="useracc.png" alt=""><div class="card-body"><h3>Verified Accounts</h3><p>Register and verify that users are DOrSU students or instructors.</p></div></article>
+					<article class="card service-card"><img class="service-icon" src="accver.png" alt=""><div class="card-body"><h3>Item Listings</h3><p>Post equipment with descriptions, photos, availability, and hourly rates.</p></div></article>
+					<article class="card service-card"><img class="service-icon" src="itemlist.png" alt=""><div class="card-body"><h3>Easy Search</h3><p>Browse items by name, category, or availability.</p></div></article>
+					<article class="card service-card"><img class="service-icon" src="itemcatalog.png" alt=""><div class="card-body"><h3>Rental Requests</h3><p>Choose an item, set the duration, and submit a request.</p></div></article>
+					<article class="card service-card"><img class="service-icon" src="itemsearch.png" alt=""><div class="card-body"><h3>Request Status</h3><p>Track pending, approved, ongoing, returned, and completed rentals.</p></div></article>
+					<article class="card service-card"><img class="service-icon" src="sched.png" alt=""><div class="card-body"><h3>Safe Returns</h3><p>Owners can confirm returns and report damage or delays.</p></div></article>
+				</div>
+				<p class="home-action"><a class="button" href="../moreservices/moreservices.html" target="_blank" rel="noopener">More Services</a></p>
 			</div>
-
-			<div class="serviceslist">
-				<img src="itemlist.png" alt="">
-				<div class="servicedescription">Owners can post their equipment for rent with its name, description, category, condition, photo, rental rate, and availability.</div>
+		</section>
+		<section class="section">
+			<div class="container">
+				<h2 class="section-title">Featured Products</h2>
+				<div class="card-grid featured-grid">
+					<article class="card product-card"><img src="../products/products-images/Laptop.jpg" alt="Laptop"><div class="card-body"><h3>Laptop</h3><p>Available for hourly campus rental.</p><strong class="price">₱45/hour</strong><button class="button" type="button" data-select data-name="Laptop" data-price="45" data-category="electronics" data-image="../products/products-images/Laptop.jpg">Select Item</button></div></article>
+					<article class="card product-card"><img src="../products/products-images/Camera.jpg" alt="Camera"><div class="card-body"><h3>Camera</h3><p>Available for hourly campus rental.</p><strong class="price">₱50/hour</strong><button class="button" type="button" data-select data-name="Camera" data-price="50" data-category="electronics" data-image="../products/products-images/Camera.jpg">Select Item</button></div></article>
+					<article class="card product-card"><img src="../products/products-images/scientificcalculator.jpg" alt="Scientific Calculator"><div class="card-body"><h3>Scientific Calculator</h3><p>Available for hourly campus rental.</p><strong class="price">₱15/hour</strong><button class="button" type="button" data-select data-name="Scientific Calculator" data-price="15" data-category="school" data-image="../products/products-images/scientificcalculator.jpg">Select Item</button></div></article>
+					<article class="card product-card"><img src="../products/products-images/keyboardpiano.jpg" alt="Keyboard Piano"><div class="card-body"><h3>Keyboard Piano</h3><p>Available for hourly campus rental.</p><strong class="price">₱45/hour</strong><button class="button" type="button" data-select data-name="Keyboard Piano" data-price="45" data-category="music" data-image="../products/products-images/keyboardpiano.jpg">Select Item</button></div></article>
+					<article class="card product-card"><img src="../products/products-images/musicstand.jpg" alt="Music Stand"><div class="card-body"><h3>Music Stand</h3><p>Available for hourly campus rental.</p><strong class="price">₱10/hour</strong><button class="button" type="button" data-select data-name="Music Stand" data-price="10" data-category="music" data-image="../products/products-images/musicstand.jpg">Select Item</button></div></article>
+					<article class="card product-card"><img src="../products/products-images/playingcards.jpg" alt="Playing Cards"><div class="card-body"><h3>Playing Cards</h3><p>Available for hourly campus rental.</p><strong class="price">₱8/hour</strong><button class="button" type="button" data-select data-name="Playing Cards" data-price="8" data-category="games" data-image="../products/products-images/playingcards.jpg">Select Item</button></div></article>
+				</div>
+				<p class="home-action"><a class="button" href="../products/products.html" target="_blank" rel="noopener">View All Products</a></p>
+				<p id="cartMessage" class="home-action" aria-live="polite"></p>
 			</div>
-
-			<div class="serviceslist">
-				<img src="itemcatalog.png" alt="">
-				<div class="servicedescription">Users can view the equipment offered by other users.</div>
+		</section>
+	</main>
+	<footer><p>ALL RIGHT RESERVED 2026</p><p>JaTyRoMa</p></footer>
+	<div class="modal-backdrop selection-backdrop" id="selectionBackdrop">
+		<div class="modal selection-dialog" role="dialog" aria-modal="true" aria-labelledby="selectionTitle">
+			<h2 id="selectionTitle">Review rental item</h2>
+			<div class="selection-product">
+				<img id="selectionImage" src="../products/products-images/Laptop.jpg" alt="Selected rental item">
+				<div class="selection-details">
+					<h3 id="selectionName">Selected item</h3>
+					<p id="selectionCategory"></p>
+					<strong class="price" id="selectionPrice"></strong>
+					<div class="seller-line">
+						<img class="seller-avatar" src="../profile_icon.svg" alt="">
+						<span>Posted by<br><strong id="selectionSeller"></strong></span>
+					</div>
+				</div>
 			</div>
-
-			<div class="serviceslist">
-				<img src="itemsearch.png" alt="">
-				<div class="servicedescription">Users can search for an item based on its name, category, or availability.</div>
+			<div class="selection-actions">
+				<button class="button button-secondary" type="button" data-selection-close>Cancel</button>
+				<button class="button button-primary" type="button" data-selection-add>Add to Cart</button>
 			</div>
-
-			<div class="serviceslist">
-				<img src="sched.png" alt="">
-				<div class="servicedescription">Users can check the dates when an item is available for rent.</div>
-			</div>
-
-		</div>
-
-		<button class="readmoreinservices"><a href="../moreservices/moreservices.html" target="_blank">More Services</a></button>
-	</div>
-
-	<div id="theproducts">
-		<h2 class="productstext">PRODUCTS</h2>
-
-		<div class="productlists">
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/laptop.jpg" alt="">
-				<h3>Laptop</h3>
-				<p>Rent a laptop for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/Charger.jpg" alt="">
-				<h3>Charger</h3>
-				<p>Rent a charger for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/scientificcalculator.jpg" alt="">
-				<h3>Scientific Calculator</h3>
-				<p>Rent a scientific calculator for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/badmintonracket.jpg" alt="">
-				<h3>Badminton Racket</h3>
-				<p>Rent a badminton racket for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/Guitar.jpg" alt="">
-				<h3>Guitar</h3>
-				<p>Rent a guitar for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/campingtent.jpg" alt="">
-				<h3>Camping Tent</h3>
-				<p>Rent a camping tent for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/basketball.jpg" alt="">
-				<h3>Basketball</h3>
-				<p>Rent a basketball for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/voleyball.jpg" alt="">
-				<h3>Volleyball</h3>
-				<p>Rent a volleyball for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/powerbank.jpg" alt="">
-				<h3>Power Bank</h3>
-				<p>Rent a power bank for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-			<div class="ourproductslisting">
-				<img class="icon" src="../products/products-images/portable_speaker.jpg" alt="">
-				<h3>Portable Speaker</h3>
-				<p>Rent a portable speaker for a day, a week or the whole semester.</p>
-				<a href="#" class="rentnowbutton">Rent Now</a>
-			</div>
-
-		</div>
-
-		<div class="viewallbuttonadjust">
-			<a href="../products/products.html" class="viewallbutton" target="_blank">View All</a>
 		</div>
 	</div>
-
-	<footer>
-		<p>ALL RIGHT RESERVED 2026</p>
-		<p>JaTyRoMa</p>
-	</footer>
-
+	<script src="../app.js"></script>
 </body>
 </html>

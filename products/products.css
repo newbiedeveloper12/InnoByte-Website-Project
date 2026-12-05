@@ -1,0 +1,4 @@
+.product-page { min-height: 70vh; }
+.product-intro { text-align: center; margin: -18px 0 28px; }
+.product-toolbar { justify-content: center; }
+#productCatalog { align-items: stretch; }

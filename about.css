@@ -1,0 +1,38 @@
+.hero-about {
+  background-image: linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.5)), url("aboutus/blurredpic.png");
+}
+.about-heading { text-align: left; }
+.about-vision { margin-top: 36px; }
+.mission-image {
+  min-height: 270px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e6f2ff;
+}
+.mission-image img { display:block; width:100%; height:100%; min-height:270px; object-fit:cover; }
+.history-section { text-align: center; }
+.history-copy { max-width: 850px; margin: 0 auto 28px; line-height: 1.8; text-align: justify; }
+.history-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.history-photo {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #c8d2df;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(39,68,96,.08);
+}
+.history-photo img { display:block; width:100%; height:230px; object-fit:cover; }
+.history-photo figcaption { min-height:64px; padding:16px; font-weight:bold; text-align:left; line-height:1.45; }
+@media (max-width: 900px) {
+  .mission-image { min-height:220px; }
+  .mission-image img { min-height:220px; }
+  .history-gallery { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .history-gallery { grid-template-columns:1fr; }
+  .history-photo img { height:220px; }
+}

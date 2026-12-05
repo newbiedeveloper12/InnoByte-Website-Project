@@ -1,0 +1,42 @@
+.hero-contact {
+  min-height: 500px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+}
+.hero-contact::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  background-image: linear-gradient(90deg, rgba(12,28,44,.48), rgba(12,28,44,.32)), url("contact/team_pic.png");
+  background-position: center, center 38%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(2px);
+}
+.contact-hero-copy {
+  width: fit-content;
+  max-width: 100%;
+  padding: 22px 26px;
+  color: #fff;
+  text-shadow: 0 2px 7px rgba(0,0,0,.95);
+}
+.contact-hero-copy h1,
+.contact-hero-copy p { color: #fff; text-shadow: 0 2px 7px rgba(0,0,0,.95); }
+.contact-hero-copy h1 { margin-top: 0; }
+.contact-hero-copy p { margin-bottom: 0; font-weight: 600; }
+.contact-form { padding: 24px; }
+.social-icons { display: flex; gap: 10px; }
+.social-icons img { width: 40px; }
+@media (max-width: 600px) {
+  .hero-contact {
+    min-height: 380px;
+  }
+  .hero-contact::before {
+    background-size: 100% 100%, 100% auto;
+    background-position: center, center 38%;
+  }
+  .contact-hero-copy { padding:18px; }
+}

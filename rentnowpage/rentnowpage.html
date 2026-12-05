@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentMate - Rental Checkout</title>
+  <link rel="icon" href="../website_logo.png">
+  <link rel="stylesheet" href="../app.css">
+  <link rel="stylesheet" href="../checkout.css">
+</head>
+<body>
+  <header>
+    <nav class="site-header" aria-label="Main navigation">
+      <a href="../landingpage/landing_page.html" aria-label="RentMate landing page">
+        <img src="../website_logo.png" class="logo" alt="RentMate">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="../homepage/home_page.html" target="_blank" rel="noopener">HOME</a></li>
+        <li><a href="../moreservices/moreservices.html" target="_blank" rel="noopener">SERVICES</a></li>
+        <li><a class="active" href="../products/products.html" target="_blank" rel="noopener">PRODUCTS</a></li>
+        <li><a href="../aboutus/about-us_page.html" target="_blank" rel="noopener">ABOUT US</a></li>
+        <li><a href="../contact/contact-us_page.html" target="_blank" rel="noopener">CONTACT US</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="section section-soft">
+    <div class="container">
+      <h1 class="section-title">Rental Confirmation</h1>
+      <div class="rent-layout">
+        <section class="card checkout-card">
+          <h2>Rental Items</h2>
+          <div id="rentalItems">
+            <p>Your selected rental item will appear here.</p>
+          </div>
+          <form id="rentalForm" class="rental-form">
+            <div class="form-grid">
+              <label class="full">Rental duration (hours)<input class="form-input" id="hours" type="number" min="1" value="1" required></label>
+              <input class="form-input" name="name" placeholder="Full Name" required>
+              <input class="form-input" name="id" placeholder="DOrSU ID Number" required>
+              <input class="form-input full" name="address" placeholder="Campus Address" required>
+              <button class="button full" type="button" id="verifyId">Verify with DOrSU ID</button>
+              <button class="button full" type="submit">Confirm Rental</button>
+            </div>
+          </form>
+        </section>
+        <aside class="card rent-summary">
+          <div class="card-body">
+            <h2>Total Cost</h2>
+            <p id="rentalTotal" class="rental-total">₱0</p>
+            <p id="rentalBreakdown"></p>
+            <a class="button" href="../products/products.html" target="_blank" rel="noopener">Continue Shopping</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>ALL RIGHT RESERVED 2026</p>
+    <p>JaTyRoMa</p>
+  </footer>
+  <script src="../app.js"></script>
+  <script src="../checkout.js"></script>
+</body>
+</html>

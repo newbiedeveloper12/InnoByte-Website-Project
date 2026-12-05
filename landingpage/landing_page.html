@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentMate - Welcome</title>
+  <link rel="icon" href="../website_logo.png">
+  <link rel="stylesheet" href="../app.css">
+  <link rel="stylesheet" href="../landing.css">
+</head>
+<body>
+  <header>
+    <nav class="site-header landing-nav" aria-label="Main navigation">
+      <a href="../landingpage/landing_page.html" aria-label="RentMate landing page"><img src="../website_logo.png" class="logo" alt="RentMate"></a>
+      <ul class="nav-links landing-nav-links">
+        <li><button class="account-button" type="button" data-auth-open data-auth-tab="login">Log In</button></li>
+        <li><button class="account-button" type="button" data-auth-open data-auth-tab="signup">Sign Up</button></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero hero-landing">
+      <div class="landing-copy">
+        <p class="landing-label">A sharing community for DOrSU</p>
+        <h1>Useful things, shared across campus.</h1>
+        <p>RentMate connects DOrSU students and instructors who need an item for a short time with people who have one to share. Find everyday equipment, compare hourly prices, and make better use of items already in our community.</p>
+        <div class="landing-actions">
+          <a class="button button-primary" href="../homepage/home_page.html" target="_blank" rel="noopener">Browse Rental Items</a>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="container">
+        <h2 class="section-title">What RentMate is all about</h2>
+        <p class="landing-intro">RentMate is a campus-based rental website where members can list items they own and rent items they need, without buying something they may only use briefly.</p>
+        <div class="card-grid landing-grid">
+          <article class="card service-card"><div class="card-body"><h3>Borrow what you need</h3><p>Explore useful products shared by DOrSU students and instructors.</p></div></article>
+          <article class="card service-card"><div class="card-body"><h3>Pay by the hour</h3><p>See each item's hourly rate and choose how long you need it.</p></div></article>
+          <article class="card service-card"><div class="card-body"><h3>Share what you own</h3><p>Make your available items useful to someone else in the campus community.</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><p>ALL RIGHT RESERVED 2026</p><p>JaTyRoMa</p></footer>
+  <div class="modal-backdrop" id="authBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal-tabs">
+        <button class="modal-tab active" type="button" data-tab="login">Login</button>
+        <button class="modal-tab" type="button" data-tab="signup">Sign Up</button>
+      </div>
+      <form class="auth-form active" id="loginForm">
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="auth-intro">Log in to continue to RentMate.</p>
+        <label class="auth-field">Email<input class="form-input" name="email" type="email" autocomplete="email" required></label>
+        <label class="auth-field">Password<input class="form-input" name="password" type="password" autocomplete="current-password" required></label>
+        <div class="auth-actions">
+          <button class="button button-primary" type="submit">Log In</button>
+          <button class="button button-secondary" type="button" data-auth-close>Cancel</button>
+        </div>
+      </form>
+      <form class="auth-form" id="signupForm">
+        <h2>Create account</h2>
+        <p class="auth-intro">Sign up as a DOrSU student or instructor.</p>
+        <label class="auth-field">Full name<input class="form-input" name="name" autocomplete="name" required></label>
+        <label class="auth-field">Email<input class="form-input" name="email" type="email" autocomplete="email" required></label>
+        <label class="auth-field">Password<input class="form-input" name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+        <div class="auth-actions">
+          <button class="button button-primary" type="submit">Sign Up</button>
+          <button class="button button-secondary" type="button" data-auth-close>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../app.js"></script>
+</body>
+</html>
